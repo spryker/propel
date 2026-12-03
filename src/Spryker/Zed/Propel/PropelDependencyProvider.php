@@ -111,6 +111,8 @@ class PropelDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\Propel\Dependency\Plugin\PropelSchemaElementFilterPluginInterface>
      */
     protected function getPropelSchemaElementFilterPlugins(): array
