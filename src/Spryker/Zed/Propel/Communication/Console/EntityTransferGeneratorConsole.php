@@ -38,11 +38,9 @@ class EntityTransferGeneratorConsole extends Console
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $transferFacade = $this->getFactory()->getTransferFacade();
-        $messenger = $this->getMessenger();
-
-        $transferFacade->deleteGeneratedEntityTransferObjects();
-        $transferFacade->generateEntityTransferObjects($messenger);
+        $this->getFactory()->getTransferFacade()->generateEntityTransferObjects(
+            $this->getFactory()->createGeneratorMessenger($output),
+        );
 
         return static::CODE_SUCCESS;
     }

@@ -8,6 +8,7 @@
 namespace SprykerTest\Zed\Propel;
 
 use Codeception\Actor;
+use Spryker\Zed\Propel\Communication\Console\EntityTransferGeneratorConsole;
 use Spryker\Zed\Propel\Communication\Console\MigrationCheckConsole;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -33,6 +34,13 @@ class PropelCommunicationTester extends Actor
     {
         $factory = $this->getFactory();
         $command = (new MigrationCheckConsole())->setFactory($factory);
+
+        return $this->getConsoleTester($command);
+    }
+
+    public function getEntityTransferGeneratorConsoleCommandTester(): CommandTester
+    {
+        $command = (new EntityTransferGeneratorConsole())->setFactory($this->getFactory());
 
         return $this->getConsoleTester($command);
     }

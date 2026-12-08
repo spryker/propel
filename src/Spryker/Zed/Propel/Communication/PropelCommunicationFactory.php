@@ -9,6 +9,8 @@ namespace Spryker\Zed\Propel\Communication;
 
 use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
+use Psr\Log\LoggerInterface;
+use Psr\Log\LogLevel;
 use Spryker\Shared\Log\LoggerTrait;
 use Spryker\Shared\Propel\DataCollector\PropelDataCollector;
 use Spryker\Shared\Propel\Logger\PropelInMemoryLogger;
@@ -28,6 +30,8 @@ use Spryker\Zed\PropelOrm\Communication\Generator\Command\ModelBuildCommand;
 use Spryker\Zed\PropelOrm\Communication\Generator\Command\SqlBuildCommand;
 use Spryker\Zed\PropelOrm\Communication\Generator\Command\SqlInsertCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Logger\ConsoleLogger;
+use Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * @method \Spryker\Zed\Propel\PropelConfig getConfig()
@@ -146,5 +150,11 @@ class PropelCommunicationFactory extends AbstractCommunicationFactory
     public function getTransferFacade(): PropelToTransferFacadeInterface
     {
         return $this->getProvidedDependency(PropelDependencyProvider::FACADE_TRANSFER);
+    }
+
+    public function createGeneratorMessenger(OutputInterface $output): LoggerInterface
+    {
+        // The generation summary is logged as notice. It must be visible without -v.
+        return new ConsoleLogger($output, [LogLevel::NOTICE => OutputInterface::VERBOSITY_NORMAL]);
     }
 }
